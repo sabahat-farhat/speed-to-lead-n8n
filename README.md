@@ -41,8 +41,3 @@ n8n (self-hosted) · Google Gemini (free tier) · Google Sheets · Slack (free w
 ## Repo
 `workflows/` exported n8n workflows · `code/` Code-node JavaScript · `mock-data/` Google Sheet template · `screenshots/`
 
-## Next steps
-Slack interactive buttons (needs a public URL), CRM sync (HubSpot free), rep working-hours/time-zone rules, a labelled eval set for qualification accuracy.
-
-## Who built what
-✏️ I designed and built the workflows, data model, routing and scoring logic. AI tools helped draft parts of the JavaScript, which I reviewed and tested.
