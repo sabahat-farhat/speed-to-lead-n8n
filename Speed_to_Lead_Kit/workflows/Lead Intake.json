@@ -1,0 +1,1793 @@
+{
+  "name": "Lead Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1143256125,
+          "mode": "list",
+          "cachedResultName": "Config",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=1143256125"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "ef3da09e-efc4-42f2-858a-005dc6112cc1",
+      "name": "Read Config",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Talk to our sales team",
+        "formDescription": "Tell us what you need. A specialist will get back to you within minutes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Work Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company"
+            },
+            {
+              "fieldLabel": "Company Website",
+              "placeholder": "yourcompany.com"
+            },
+            {
+              "fieldLabel": "Country",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "USA"
+                  },
+                  {
+                    "option": "Canada"
+                  },
+                  {
+                    "option": "UK"
+                  },
+                  {
+                    "option": "Germany"
+                  },
+                  {
+                    "option": "France"
+                  },
+                  {
+                    "option": "UAE"
+                  },
+                  {
+                    "option": "Saudi Arabia"
+                  },
+                  {
+                    "option": "Pakistan"
+                  },
+                  {
+                    "option": "India"
+                  },
+                  {
+                    "option": "Australia"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Team Size",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1-10"
+                  },
+                  {
+                    "option": "11-50"
+                  },
+                  {
+                    "option": "51-200"
+                  },
+                  {
+                    "option": "201-1000"
+                  },
+                  {
+                    "option": "1000+"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Monthly Budget",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "<$1k"
+                  },
+                  {
+                    "option": "$1k-5k"
+                  },
+                  {
+                    "option": "$5k-20k"
+                  },
+                  {
+                    "option": "$20k+"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What do you need help with?",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "contact-sales",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thanks! A specialist has been notified and will reach out shortly."
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -448,
+        0
+      ],
+      "id": "3e1bbc00-95b6-42e8-985d-b8b715a25e39",
+      "name": "Lead Form",
+      "webhookId": "c97fe709-4235-400b-b828-d1c522968467"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817745806,
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=817745806"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bb3dab05-ea99-41dc-b27f-d7e6f8b88072",
+      "name": "Read Leads",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// Workflow \"Lead Intake\" — node: \"Normalize & Dedupe\" (Code)\n// Mode: Run Once for All Items\n// Cleans the form data, builds a lead_id, loads Config, and checks\n// whether this email already came in recently (idempotency).\n// ============================================================\nconst f = $('Lead Form').first().json;\nconst get = (...keys) => { for (const k of keys) if (f[k] !== undefined && f[k] !== null && String(f[k]).trim() !== '') return String(f[k]).trim(); return ''; };\n\n// Config tab -> object\nconst cfg = {};\nfor (const r of $('Read Config').all().map(i => i.json)) if (r.key) cfg[String(r.key).trim()] = r.value;\n\nconst FREE = ['gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com','aol.com','proton.me','protonmail.com','live.com','ymail.com'];\nconst email = get('Work Email', 'email').toLowerCase();\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new Error(`Invalid email submitted: \"${email}\"`);\nconst domain = email.split('@')[1];\nlet website = get('Company Website', 'website');\nif (!website && !FREE.includes(domain)) website = domain;          // guess site from business email\nif (website && !/^https?:\\/\\//i.test(website)) website = 'https://' + website;\n\nconst now = new Date();\nconst lead = {\n  lead_id: 'L-' + now.toISOString().replace(/\\D/g, '').slice(2, 14) + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(),\n  received_at: now.toISOString(),\n  name: get('Full Name', 'name'),\n  email,\n  company: get('Company', 'company'),\n  website,\n  country: get('Country', 'country'),\n  team_size: get('Team Size', 'team_size'),\n  budget: get('Monthly Budget', 'budget'),\n  message: get('What do you need help with?', 'message').slice(0, 1500),\n  business_email: FREE.includes(domain) ? 'No' : 'Yes',\n};\n\n// ---- duplicate check ----\nconst hours = Number(cfg.dedupe_hours) || 24;\nconst existing = $('Read Leads').all().map(i => i.json)\n  .filter(r => String(r.email || '').toLowerCase() === email)\n  .filter(r => (now - new Date(r.received_at)) / 36e5 <= hours)\n  .sort((a, b) => new Date(b.received_at) - new Date(a.received_at))[0];\n\nreturn [{\n  json: {\n    ...lead,\n    is_duplicate: !!existing,\n    duplicate_of: existing ? existing.lead_id : '',\n    duplicate_owner: existing ? existing.rep_name : '',\n    cfg,\n  },\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a0b3ed08-3444-4c09-a701-8dfa0e82625c",
+      "name": "Normalize & Dedupe"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3f4fc0dc-b4da-450b-b565-e0c914bfcd95",
+              "leftValue": "={{ $json.is_duplicate }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "b1412aff-d4fa-4f85-ac1a-fb0da5409bf6",
+      "name": "Is Duplicate?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// node: \"Duplicate Message\" (Code) — Mode: Run Once for All Items\n// Runs on the \"duplicate\" branch. Nothing is re-routed; the existing\n// owner is told the lead came back (a strong buying signal).\n// ============================================================\nconst l = $('Normalize & Dedupe').first().json;\nreturn [{\n  json: {\n    slack_text: `🔁 *Repeat inquiry* from *${l.name}* (${l.email}, ${l.company}). Already assigned to *${l.duplicate_owner || 'a rep'}* as ${l.duplicate_of} — not routed again. They came back, so follow up fast!`,\n    channel: l.cfg.slack_leads_channel,\n    log: { timestamp: new Date().toISOString(), type: 'duplicate', workflow: 'Lead Intake', node: 'Normalize & Dedupe', message: `${l.email} duplicate of ${l.duplicate_of}` },\n  },\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -144
+      ],
+      "id": "9a809421-0263-4c7f-855a-dfbf88172843",
+      "name": "Duplicate Message"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.channel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        896,
+        -144
+      ],
+      "id": "5204d2ad-36fd-4881-826f-4a13409a4664",
+      "name": "Post Duplicate",
+      "webhookId": "746076f4-ec59-4130-980e-e9c056225563",
+      "credentials": {
+        "slackApi": {
+          "id": "kv1bBZWSWDQLSDmM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1570161787,
+          "mode": "list",
+          "cachedResultName": "Error_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=1570161787"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $('Duplicate Message').first().json.log.timestamp }}",
+            "type": "duplicate",
+            "workflow": "Lead Intake",
+            "node": "Normalize & Dedupe",
+            "message": "={{ $('Duplicate Message').first().json.log.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        -144
+      ],
+      "id": "87c70234-3135-42ff-be56-c09f1c17b078",
+      "name": "Log Duplicate",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// node: \"Build AI Input\" (Code) — Mode: Run Once for All Items\n// Turns the fetched website HTML into short plain text and builds\n// the qualification prompt. If the site couldn't be fetched, the\n// AI is told so (enrichment is best-effort, never blocks a lead).\n// ============================================================\nconst lead = $('Normalize & Dedupe').first().json;\nconst site = $('Fetch Website').first().json;\n\nlet siteText = '';\nconst raw = typeof site.data === 'string' ? site.data : '';\nif (raw) {\n  siteText = raw\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;|&amp;|&#\\d+;|&[a-z]+;/gi, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .slice(0, 2500);\n}\nconst enrichment = siteText ? 'ok' : 'unavailable';\n\nconst prompt = `You qualify inbound B2B sales leads for an outsourced sales (SDR) agency.\nReturn ONLY a JSON object, no markdown, no code fences, with exactly these keys:\n{\n  \"company_summary\": \"one sentence on what the company does (use the website text if given, else say 'Not enough information')\",\n  \"use_case\": \"one short phrase: what they want from us\",\n  \"intent_score\": 0-100 integer: how serious and ready to buy they seem, based ONLY on their message and company,\n  \"intent_reason\": \"one short sentence\",\n  \"red_flags\": [\"short strings\", \"empty array if none\"],\n  \"draft_reply\": \"a warm, specific 70-110 word first-reply email from {{REP_NAME}} that references their need and proposes a 20-minute call this week. Plain text. Start with 'Hi <first name>,' and end with '{{REP_NAME}}'.\"\n}\nDo not invent facts about the company that are not in the text below.\n\nLEAD:\nName: ${lead.name}\nCompany: ${lead.company}\nCountry: ${lead.country}\nTeam size: ${lead.team_size}\nMonthly budget: ${lead.budget}\nBusiness email: ${lead.business_email}\nMessage: ${lead.message}\n\nWEBSITE TEXT (${enrichment}):\n${siteText || '(could not fetch website)'}`;\n\nreturn [{ json: { prompt, enrichment } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        160
+      ],
+      "id": "e7370f3e-832e-491f-8874-5d5d0c1ab381",
+      "name": "Build AI Input"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        384
+      ],
+      "id": "b67fcff4-554f-4afb-8360-f90e477dfb06",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UoC6VcmvgiM6LfeF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1120,
+        160
+      ],
+      "id": "8ef22725-1b2d-48d8-9057-9f292e682b33",
+      "name": "Qualify Lead",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// node: \"Validate & Score\" (Code) — Mode: Run Once for All Items\n// 1) Validates the AI's JSON against the expected shape.\n//    If it's broken, uses a safe fallback instead of crashing.\n// 2) Calculates the final score: 65% deterministic rules\n//    (budget, team size, business email) + 35% AI intent.\n// ============================================================\nconst lead = $('Normalize & Dedupe').first().json;\nconst cfg = lead.cfg;\nconst rawText = String($('Qualify Lead').first().json.text || '');\n\nlet ai, ai_status = 'ok';\ntry {\n  const cleaned = rawText.replace(/```json|```/gi, '').trim();\n  const start = cleaned.indexOf('{'), end = cleaned.lastIndexOf('}');\n  ai = JSON.parse(cleaned.slice(start, end + 1));\n  const okShape = typeof ai.company_summary === 'string' && typeof ai.use_case === 'string'\n    && Number.isFinite(Number(ai.intent_score)) && typeof ai.draft_reply === 'string' && ai.draft_reply.length > 30;\n  if (!okShape) throw new Error('AI JSON missing required fields');\n  ai.intent_score = Math.max(0, Math.min(100, Math.round(Number(ai.intent_score))));\n  ai.red_flags = Array.isArray(ai.red_flags) ? ai.red_flags.map(String).slice(0, 5) : [];\n} catch (e) {\n  ai_status = 'fallback';\n  ai = {\n    company_summary: 'AI qualification unavailable — review manually.',\n    use_case: lead.message.slice(0, 80) || 'Not stated',\n    intent_score: 50,\n    intent_reason: `Fallback used: ${e.message}`,\n    red_flags: ['AI output invalid'],\n    draft_reply: `Hi ${lead.name.split(' ')[0] || 'there'},\\n\\nThanks for reaching out about ${lead.company || 'your team'}. I'd love to learn more about what you need and share how we can help. Would a 20-minute call this week work?\\n\\nBest,\\n{{REP_NAME}}`,\n  };\n}\n\n// ---- deterministic rule score (max 65) ----\nconst BUDGET = { '<$1k': 5, '$1k-5k': 15, '$5k-20k': 25, '$20k+': 30 };\nconst SIZE = { '1-10': 5, '11-50': 12, '51-200': 20, '201-1000': 25, '1000+': 25 };\nconst rules = (BUDGET[lead.budget] ?? 10) + (SIZE[lead.team_size] ?? 10) + (lead.business_email === 'Yes' ? 10 : 0);\nconst score = Math.round(rules + ai.intent_score * 0.35);\n\nconst hot = Number(cfg.hot_threshold) || 75, warm = Number(cfg.warm_threshold) || 45;\nconst tier = score >= hot ? 'Hot' : score >= warm ? 'Warm' : 'Cold';\n\nreturn [{\n  json: {\n    company_summary: ai.company_summary,\n    use_case: ai.use_case,\n    intent_score: ai.intent_score,\n    intent_reason: ai.intent_reason || '',\n    red_flags: ai.red_flags,\n    draft_reply: ai.draft_reply,\n    rule_score: rules,\n    score,\n    tier,\n    ai_status,\n  },\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        160
+      ],
+      "id": "5353a2ce-1842-4e34-b394-08ab18ac2d93",
+      "name": "Validate & Score"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1051872365,
+          "mode": "list",
+          "cachedResultName": "Reps",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=1051872365"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1632,
+        320
+      ],
+      "id": "1485559e-1e6d-4909-b1ce-5df881463fb0",
+      "name": "Read Reps",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// node: \"Route Lead\" (Code) — Mode: Run Once for All Items\n// Fair routing: same region → active → under capacity →\n// fewest open leads → longest since last assignment.\n// Falls back to any region, then to the least-loaded rep overall.\n// Output = one Leads row (+ extra fields for Slack / rep update).\n// ============================================================\nconst lead = $('Normalize & Dedupe').first().json;\nconst q = $('Validate & Score').first().json;\nconst cfg = lead.cfg;\n\nconst REGION = {\n  'USA': 'North America', 'United States': 'North America', 'Canada': 'North America',\n  'UK': 'Europe', 'United Kingdom': 'Europe', 'Germany': 'Europe', 'France': 'Europe', 'Netherlands': 'Europe',\n  'UAE': 'Middle East & Asia', 'Saudi Arabia': 'Middle East & Asia', 'Pakistan': 'Middle East & Asia',\n  'India': 'Middle East & Asia', 'Singapore': 'Middle East & Asia', 'Australia': 'Middle East & Asia',\n};\nconst region = REGION[lead.country] || 'North America';\nconst num = v => Number(String(v ?? '').replace(/,/g, '')) || 0;\n\nconst reps = $('Read Reps').all().map(i => i.json).filter(r => r.rep_id)\n  .map(r => ({ ...r, open: num(r.open_leads), cap: num(r.max_open_leads), last: new Date(r.last_assigned_at || 0).getTime() || 0 }));\nconst active = reps.filter(r => String(r.active).trim().toLowerCase() === 'yes');\nif (!active.length) throw new Error('No active reps in the Reps sheet');\n\nconst fair = (a, b) => (a.open / Math.max(a.cap, 1)) - (b.open / Math.max(b.cap, 1)) || a.open - b.open || a.last - b.last;\nlet pool = active.filter(r => r.region === region && r.open < r.cap), route_note = `Region match (${region})`;\nif (!pool.length) { pool = active.filter(r => r.open < r.cap); route_note = `No free rep in ${region} — routed cross-region`; }\nif (!pool.length) { pool = active; route_note = 'All reps at capacity — assigned to least loaded (over capacity)'; }\nconst rep = pool.sort(fair)[0];\n\nconst now = new Date();\nconst draft = q.draft_reply.replace(/\\{\\{REP_NAME\\}\\}/g, rep.name);\nconst routing_seconds = Math.round((now - new Date(lead.received_at)) / 100) / 10;\nconst needs_sla = q.tier !== 'Cold';\nconst claimUrl = `${cfg.claim_base_url}?lead_id=${encodeURIComponent(lead.lead_id)}&rep_id=${encodeURIComponent(rep.rep_id)}`;\n\nconst icon = { Hot: '🔥', Warm: '🌤️', Cold: '🧊' }[q.tier];\nconst who = rep.slack_user_id ? `<@${rep.slack_user_id}>` : `*${rep.name}*`;\nconst slack_text =\n`${icon} *${q.tier.toUpperCase()} lead* (score ${q.score}/100) → ${who}\n*${lead.name}* · ${lead.company || 'n/a'} · ${lead.country} · ${lead.team_size} people · ${lead.budget}/mo\n> ${lead.message.slice(0, 200)}\n*What they do:* ${q.company_summary}\n*Wants:* ${q.use_case}   *Intent:* ${q.intent_score}/100 — ${q.intent_reason}${q.red_flags.length ? `\\n⚠️ *Flags:* ${q.red_flags.join(', ')}` : ''}\n_Routing: ${route_note} · routed in ${routing_seconds}s_\n${needs_sla ? `⏱️ Claim within *${cfg.sla_minutes} min* → <${claimUrl}|✋ Claim lead & see drafted reply>` : `🧊 Added to nurture — no SLA. <${claimUrl}|Open lead>`}`;\n\nreturn [{\n  json: {\n    // ---- Leads sheet columns ----\n    lead_id: lead.lead_id, received_at: lead.received_at, name: lead.name, email: lead.email, company: lead.company,\n    website: lead.website, country: lead.country, region, team_size: lead.team_size, budget: lead.budget, message: lead.message,\n    business_email: lead.business_email, company_summary: q.company_summary, use_case: q.use_case,\n    intent_score: q.intent_score, score: q.score, tier: q.tier, ai_status: q.ai_status,\n    rep_id: rep.rep_id, rep_name: rep.name, status: needs_sla ? 'Assigned' : 'Nurture',\n    assigned_at: now.toISOString(), routing_seconds, claimed_at: '', response_seconds: '',\n    sla_breached: needs_sla ? '' : 'N/A', escalated_at: '', draft_reply: draft,\n    // ---- extras for later nodes ----\n    needs_sla, sla_minutes: Number(cfg.sla_minutes) || 5, slack_text,\n    slack_leads_channel: cfg.slack_leads_channel, slack_manager_channel: cfg.slack_manager_channel,\n    rep_update: { rep_id: rep.rep_id, open_leads: rep.open + 1, last_assigned_at: now.toISOString() },\n  },\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        176
+      ],
+      "id": "0e85ef72-e551-4761-991f-fa8dd6baa470",
+      "name": "Route Lead"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817745806,
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=817745806"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "team_size",
+              "displayName": "team_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "business_email",
+              "displayName": "business_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company_summary",
+              "displayName": "company_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "use_case",
+              "displayName": "use_case",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "intent_score",
+              "displayName": "intent_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ai_status",
+              "displayName": "ai_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rep_id",
+              "displayName": "rep_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rep_name",
+              "displayName": "rep_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "assigned_at",
+              "displayName": "assigned_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "routing_seconds",
+              "displayName": "routing_seconds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "claimed_at",
+              "displayName": "claimed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "response_seconds",
+              "displayName": "response_seconds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sla_breached",
+              "displayName": "sla_breached",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "escalated_at",
+              "displayName": "escalated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "draft_reply",
+              "displayName": "draft_reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1936,
+        320
+      ],
+      "id": "059653ab-3fc0-4451-b3b6-2e0ab78f09ba",
+      "name": "Save Lead",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1051872365,
+          "mode": "list",
+          "cachedResultName": "Reps",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=1051872365"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "rep_id": "={{ $('Route Lead').first().json.rep_update.rep_id }}",
+            "open_leads": "={{ $('Route Lead').first().json.rep_update.open_leads }}",
+            "last_assigned_at": "={{ $('Route Lead').first().json.rep_update.last_assigned_at }}"
+          },
+          "matchingColumns": [
+            "rep_id"
+          ],
+          "schema": [
+            {
+              "id": "rep_id",
+              "displayName": "rep_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "slack_user_id",
+              "displayName": "slack_user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "max_open_leads",
+              "displayName": "max_open_leads",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "open_leads",
+              "displayName": "open_leads",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_assigned_at",
+              "displayName": "last_assigned_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "active",
+              "displayName": "active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2080,
+        176
+      ],
+      "id": "dabafc30-8488-4569-a12e-e75a8ffa7ea3",
+      "name": "Update Rep Load",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Route Lead').first().json.slack_leads_channel }}",
+          "mode": "name"
+        },
+        "text": "={{ $('Route Lead').first().json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2224,
+        320
+      ],
+      "id": "0993674d-464f-4aeb-8b71-57eb307a128f",
+      "name": "Post to Slack",
+      "webhookId": "f222462f-a8f9-4524-a3e1-0f2a52d28895",
+      "credentials": {
+        "slackApi": {
+          "id": "kv1bBZWSWDQLSDmM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2608,
+        272
+      ],
+      "id": "dd988910-5e5a-4ae2-9c4b-2742ae4c3ea9",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "amount": "={{ $('Route Lead').first().json.sla_minutes }}",
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [
+        2608,
+        80
+      ],
+      "id": "9c5bbda5-2e47-4df1-9756-384906e0e87c",
+      "name": "Wait for SLA",
+      "webhookId": "6d4684b1-4843-4400-bd53-7dd9bc74d103"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817745806,
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=817745806"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "lead_id",
+              "lookupValue": "={ $('Route Lead').first().json.lead_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2880,
+        80
+      ],
+      "id": "73dfb52e-a8e5-46aa-b1e0-61035696dc63",
+      "name": "Get Lead Status",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// node: \"Check SLA\" (Code) — Mode: Run Once for All Items\nconst r = $('Route Lead').first().json;\nconst current = $('Get Lead Status').all().map(i => i.json).find(x => x.lead_id === r.lead_id);\n\n// Safety: never escalate a lead we couldn't read — fail loudly instead\nif (!current) throw new Error(`SLA check could not find lead ${r.lead_id} in the Leads sheet`);\n\nconst claimed = String(current.status || '').trim() === 'Claimed' || String(current.claimed_at || '').trim() !== '';\nconst breached = !claimed;\nconst now = new Date().toISOString();\n\nreturn [{\n  json: {\n    breached,\n    lead_id: r.lead_id,\n    status: breached ? 'Escalated' : 'Claimed',\n    sla_breached: breached ? 'Yes' : 'No',\n    escalated_at: breached ? now : '',\n    manager_text: `🚨 *SLA breach* — ${r.tier} lead *${r.name}* (${r.company}, score ${r.score}) was assigned to *${r.rep_name}* ${r.sla_minutes} min ago and is still unclaimed.\\nPlease reassign or follow up now. Lead ID: ${r.lead_id}`,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3040,
+        256
+      ],
+      "id": "e6d9e17c-bac2-45e1-b26a-2a6c61c7902c",
+      "name": "Check SLA"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817745806,
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=817745806"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team_size",
+              "displayName": "team_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "business_email",
+              "displayName": "business_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_summary",
+              "displayName": "company_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "use_case",
+              "displayName": "use_case",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent_score",
+              "displayName": "intent_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_status",
+              "displayName": "ai_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rep_id",
+              "displayName": "rep_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rep_name",
+              "displayName": "rep_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "assigned_at",
+              "displayName": "assigned_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "routing_seconds",
+              "displayName": "routing_seconds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claimed_at",
+              "displayName": "claimed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "response_seconds",
+              "displayName": "response_seconds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sla_breached",
+              "displayName": "sla_breached",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalated_at",
+              "displayName": "escalated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draft_reply",
+              "displayName": "draft_reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3200,
+        80
+      ],
+      "id": "7017dcde-ad62-4a39-81c3-ae95f1cdff78",
+      "name": "Save SLA Result",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "04d44273-5cb1-4ff3-a972-46a3522d9b2e",
+              "leftValue": "={{ $('Check SLA').first().json.breached }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3392,
+        256
+      ],
+      "id": "27647594-892a-4ed8-b88e-83e3a5fccdee",
+      "name": "Breached?"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Route Lead').first().json.slack_manager_channel }}",
+          "mode": "name"
+        },
+        "text": "={{ $('Check SLA').first().json.manager_text }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        3584,
+        96
+      ],
+      "id": "32165975-77e8-4055-8cfa-f370ebacd981",
+      "name": "Send a message",
+      "webhookId": "b8d0adbf-88b8-4e9d-9409-9c46256dcf8e",
+      "credentials": {
+        "slackApi": {
+          "id": "kv1bBZWSWDQLSDmM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.website }}",
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 8000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        160
+      ],
+      "id": "fa8f14a4-9bfa-487b-b320-57d26bad1f25",
+      "name": "Fetch Website",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "71fee130-157d-43a2-8852-96c1434060eb",
+              "leftValue": "={{ $('Route Lead').first().json.needs_sla }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2384,
+        176
+      ],
+      "id": "5843c40e-5b1d-47f8-b94a-6d8cb3fb5934",
+      "name": "Needs SLA?"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Lead Form": {
+      "main": [
+        [
+          {
+            "node": "Read Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Is Duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Duplicate?": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Log Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Message": {
+      "main": [
+        [
+          {
+            "node": "Post Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI Input": {
+      "main": [
+        [
+          {
+            "node": "Qualify Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Qualify Lead",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualify Lead": {
+      "main": [
+        [
+          {
+            "node": "Validate & Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Score": {
+      "main": [
+        [
+          {
+            "node": "Read Reps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Reps": {
+      "main": [
+        [
+          {
+            "node": "Route Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Lead": {
+      "main": [
+        [
+          {
+            "node": "Save Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead": {
+      "main": [
+        [
+          {
+            "node": "Update Rep Load",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Rep Load": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Slack": {
+      "main": [
+        [
+          {
+            "node": "Needs SLA?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for SLA": {
+      "main": [
+        [
+          {
+            "node": "Get Lead Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Lead Status": {
+      "main": [
+        [
+          {
+            "node": "Check SLA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check SLA": {
+      "main": [
+        [
+          {
+            "node": "Save SLA Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save SLA Result": {
+      "main": [
+        [
+          {
+            "node": "Breached?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Breached?": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Website": {
+      "main": [
+        [
+          {
+            "node": "Build AI Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs SLA?": {
+      "main": [
+        [
+          {
+            "node": "Wait for SLA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9b7681a1-4e83-434d-9777-6bc00537930e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "12496441232886033d33231172923aef4919a3744beb421975571cae2cc96aad"
+  },
+  "nodeGroups": [],
+  "id": "QYLGiD7ljhVNV6Or",
+  "tags": []
+}

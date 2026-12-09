@@ -1,0 +1,175 @@
+{
+  "name": "Lead Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -32
+      ],
+      "id": "16e62c71-21ef-4ddb-82f0-e6783f65bbfe",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-managers",
+          "mode": "name"
+        },
+        "text": "=🚨 Automation failure in *{{ $json.workflow.name }}* at node *{{ $json.execution.lastNodeExecuted }}*: {{ $json.execution.error.message }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        -240,
+        -32
+      ],
+      "id": "00d7ab26-e0a7-47e1-9243-efebd58ab5e9",
+      "name": "Slack",
+      "webhookId": "747ebe5b-77b6-4206-9f21-47460f938870",
+      "credentials": {
+        "slackApi": {
+          "id": "kv1bBZWSWDQLSDmM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM",
+          "mode": "list",
+          "cachedResultName": "Lead_Desk",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1570161787,
+          "mode": "list",
+          "cachedResultName": "Error_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ol2WzjQHV83ghEroqzOMijz2TT6HKmyYBGJo1nHhbjM/edit#gid=1570161787"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "message": "={{ $json.execution.error.message }}",
+            "node": "={{ $json.execution.lastNodeExecuted }}",
+            "workflow": "={{ $json.workflow.name }}",
+            "type": "error"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        -32
+      ],
+      "id": "1c3aa76b-5d0e-44dc-91ba-c8e453c7090c",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3vXH7T4iNBxiVdC8",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9ccaf59d-f0ab-461c-81ca-7a1402e33544",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "12496441232886033d33231172923aef4919a3744beb421975571cae2cc96aad"
+  },
+  "nodeGroups": [],
+  "id": "kuhWWbzNzDEh4eL1",
+  "tags": []
+}
