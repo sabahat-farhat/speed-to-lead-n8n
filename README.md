@@ -2,8 +2,6 @@
 
 Every inbound lead is cleaned, enriched, qualified by AI + rules, routed fairly to an SDR and posted to Slack **within seconds**, with an AI-drafted first reply. If a Hot/Warm lead isn't claimed within the SLA, the manager is alerted automatically.
 
-▶️ **Demo:** ✏️ *Loom link*
-
 ## Architecture
 
 ```mermaid
